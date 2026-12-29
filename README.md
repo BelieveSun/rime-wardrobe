@@ -96,4 +96,5 @@ tests/check.sh dist/rime-wardrobe-debug.apk
 - [版本差异与验证范围](CHANGELOG.md)
 
 提交新主题时请同时说明图案、字体和配置的来源与许可。请勿提交手机备份、用户词库、含私人输入的截图或签名文件。
-友情链接 · [https://linux.do]
+
+友情链接 ·  [LINUX DO](https://linux.do/)
