@@ -1,0 +1,7 @@
+patch:
+  schema/name: 万象双拼PRO
+  speller/algebra:
+    __patch:
+      - wanxiang_algebra:/pro/自然码
+      - wanxiang_algebra:/pro/直接辅助
+  menu/page_size: 6

@@ -1,0 +1,6 @@
+patch:
+  schema_list:
+    - schema: wanxiang_pro
+    - schema: wanxiang_pro_pinyin
+    - schema: wanxiang_english
+    - schema: wanxiang_reverse

@@ -1,0 +1,28 @@
+name: 构建和验证
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: 准备依赖
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install -r requirements.txt
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;34.0.0"
+      - name: 构建并检查安装包
+        run: |
+          ./build.sh
+          tests/check.sh dist/rime-wardrobe-debug.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wardrobe-test
+          path: |
+            dist/*.zip
+            dist/rime-wardrobe-debug.apk
+          if-no-files-found: error
