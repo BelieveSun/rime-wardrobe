@@ -2,6 +2,13 @@ name: 发布安装包
 on:
   push:
     tags: ['v*']
+    branches: [main]
+    paths: [releases/request.txt]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 要发布的已有版本标签
+        required: true
 permissions:
   contents: write
 jobs:
@@ -10,26 +17,49 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          fetch-depth: 0
           persist-credentials: false
-      - name: 打包并验证签名、主题和版本
+      - name: 定位发布标签
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
         run: |
-          set -euo pipefail
+          tag="$GITHUB_REF_NAME"
+          if [[ "$GITHUB_REF_TYPE" != tag ]]; then
+            tag="${INPUT_TAG:-$(head -1 releases/request.txt)}"
+          fi
+          [[ "$tag" =~ ^v[0-9]+(\.[0-9]+)+$ ]]
+          git checkout --detach "refs/tags/$tag"
+          echo "TAG=$tag" >> "$GITHUB_ENV"
+          echo "APK=rime-wardrobe-${tag#v}.apk" >> "$GITHUB_ENV"
+      - name: 构建桌面与移动主题
+        run: |
           python3 -m venv "$RUNNER_TEMP/venv"
           source "$RUNNER_TEMP/venv/bin/activate"
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
           pip install -r requirements.txt
           ./build.sh themes
-          apk="rime-wardrobe-${GITHUB_REF_NAME#v}.apk"
-          cp "releases/$apk" dist/
-          tools=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
-          "$tools" verify --print-certs "dist/$apk" > "$RUNNER_TEMP/cert"
+          cp "releases/$APK" dist/
+          if [[ "$TAG" == v1.0 ]]; then
+          echo "2813f9debfb90369d2ff119617fe8e7ef2b6e5d67f8312c13fd8fcfed8e6f7f5  dist/$APK" | sha256sum -c -
+          fi
+      - name: 准备 Android Build Tools 34
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;34.0.0"
+          echo "$ANDROID_HOME/build-tools/34.0.0" >> "$GITHUB_PATH"
+      - name: 核对发布签名和版本号
+        run: |
+          apksigner verify --verbose --print-certs "dist/$APK" > "$RUNNER_TEMP/cert"
           grep -F 'Signer #1 certificate SHA-256 digest: e4f1933a63ac4434beb4ec75870ad52fba96d2f5db4e3ac90e3861546d01af95' "$RUNNER_TEMP/cert"
-          "$(dirname "$tools")/aapt" dump badging "dist/$apk" > "$RUNNER_TEMP/apk"
-          grep -F "versionName='${GITHUB_REF_NAME#v}'" "$RUNNER_TEMP/apk"
-          tests/check.sh "dist/$apk"
+          aapt dump badging "dist/$APK" > "$RUNNER_TEMP/apk"
+          grep -F "versionName='${TAG#v}'" "$RUNNER_TEMP/apk"
+      - name: 测试已签名 APK 和茶狐安装包
+        run: tests/check.sh "dist/$APK"
+      - name: 生成源码和校验值
+        run: |
           git archive --format=zip --prefix=rime-wardrobe/ -o dist/source.zip HEAD
           (cd dist && sha256sum *.apk *.zip > SHA256SUMS)
-      - name: 上传到当前标签的 Release
+      - name: 上传到标签对应的 Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" --verify-tag --title "万象衣橱 ${GITHUB_REF_NAME#v}" --notes-file CHANGELOG.md dist/*.apk dist/*.zip dist/SHA256SUMS
+          gh release create "$TAG" --verify-tag --title "万象衣橱 ${TAG#v}" --notes-file CHANGELOG.md dist/*.apk dist/*.zip dist/SHA256SUMS

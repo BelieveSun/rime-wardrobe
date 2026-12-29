@@ -30,4 +30,4 @@ WANXIANG_ZIP=/path/to/rime-wanxiang-zrm-fuzhu.zip tests/check.sh dist/rime-wardr
 发布前请在目标 Android 版本上验证新装、旧目录合并、权限拒绝、网络失败、圆体和宠物图标、全双拼及语法模型更新。记录签名证书摘要。发布 APK 和主题包时在同一下载位置附上该次构建的完整对应源码、绘图脚本、许可和构建说明。源码可由 git archive --format=zip -o dist/source.zip HEAD 生成。若引入新素材，先更新 NOTICE.md 和分发包中的许可。日常 CI 只生成测试构件。推送版本标签时，发布任务核验已签名 APK 后创建 GitHub Release。
 
 公开版从 1.0 开始编号，Android 内部 versionCode 延续此前测试计数。发布证书 SHA-256 为 e4f1933a63ac4434beb4ec75870ad52fba96d2f5db4e3ac90e3861546d01af95。
-发布前将签名后的文件以 releases/rime-wardrobe-版本号.apk 的形式明确加入 Git，源码归档通过 export-ignore 排除它。发布工作流只在推送 v 开头的标签时运行，核对签名、版本、资源和主题包后上传，不读取发布私钥。
+发布前将签名后的文件以 releases/rime-wardrobe-版本号.apk 的形式明确加入 Git，源码归档通过 export-ignore 排除它。推送 v 开头的标签会运行发布工作流。若需重试，可手动指定标签，或更新 main 分支的 releases/request.txt（首行为标签）。工作流切回该标签，核对签名、版本、资源和主题包后上传，不读取发布私钥。
