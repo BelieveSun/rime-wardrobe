@@ -47,9 +47,14 @@ def package():
     archive(
         "fcitx5.zip",
         {
-            str(p.relative_to(fcitx)): p.read_bytes()
-            for pattern in ["*/theme.conf", "*/*.png"]
-            for p in fcitx.glob(pattern)
+            "install.sh": (ROOT / "tools/install.sh").read_bytes(),
+            "INSTALL.md": (ROOT / "docs/FCITX5.md").read_bytes(),
+            "preview.png": (ROOT / "docs/tea.png").read_bytes(),
+            **{
+                str(p.relative_to(fcitx)): p.read_bytes()
+                for pattern in ["kitsune-tea/theme.conf", "kitsune-tea/*.png"]
+                for p in fcitx.glob(pattern)
+            },
         },
     )
 

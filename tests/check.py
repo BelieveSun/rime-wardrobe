@@ -12,7 +12,8 @@ out = root / "dist"
 load = lambda raw: yaml.load(raw, Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
 with ZipFile(out / "fcitx5.zip") as z:
     configs = [n for n in z.namelist() if n.endswith("/theme.conf")]
-    assert len(configs) == 3
+    assert configs == ["kitsune-tea/theme.conf"]
+    assert {"install.sh", "INSTALL.md", "preview.png"} <= set(z.namelist())
     for conf in configs:
         cfg = configparser.ConfigParser(interpolation=None)
         cfg.read_string(z.read(conf).decode())
@@ -87,4 +88,4 @@ if len(sys.argv) > 1:
         java = java.split("String[][] skins = {", 1)[1].split("};", 1)[0]
         for file in re.findall(r'\{"([^"]+)", "(?:backgrounds/|fonts/)?[^"]+"\}', java):
             assert file in files
-print("3 套桌面主题、11 套移动主题、4 份方案校验通过")
+print("茶狐桌面主题、11 套移动主题、4 份方案校验通过")

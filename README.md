@@ -2,30 +2,42 @@
 
 在 Linux 上给 Fcitx 5 换一套候选框，在 Android 上给同文换一把带声调数字行的键盘。
 
-**3 款桌面主题 · 11 款手机主题 · 1 个 Android 安装助手**
-独立社区项目，适配 [万象拼音](https://github.com/amzxyz/rime-wanxiang)。当前为 1.9.1 社区测试版，尚未在 Android 真机完成验收。
+**茶狐桌面主题 · 11 款手机主题 · Android 安装助手 1.0**
+
+> 本项目的自有代码、主题插画和文档由 AI 根据维护者的需求生成并调整。万象方案、同文模板和第三方字体的作者与许可见 [来源清单](NOTICE.md)。这是独立社区项目，非万象或同文官方发布。
+
+## 下载 1.0
+
+| 平台 | 下载 | 适用场景 |
+| --- | --- | --- |
+| Linux | [茶狐安装包 fcitx5.zip](https://github.com/BelieveSun/rime-wardrobe/releases/download/v1.0/fcitx5.zip) | Fcitx 5 经典用户界面，内含安装脚本及说明 |
+| Android | [万象衣橱 1.0 APK](https://github.com/BelieveSun/rime-wardrobe/releases/download/v1.0/rime-wardrobe-1.0.apk) | 安装万象及 11 款手机主题，首次需联网 |
+| Android | [手机皮肤包 trime.zip](https://github.com/BelieveSun/rime-wardrobe/releases/download/v1.0/trime.zip) | 已有方案，只换皮肤 |
+| Rime | [方案配置 schemas.zip](https://github.com/BelieveSun/rime-wardrobe/releases/download/v1.0/schemas.zip) | 已安装万象自然码辅助版 v18.4.3，手动合并配置 |
+
+[全部发布文件、源码与校验值](https://github.com/BelieveSun/rime-wardrobe/releases/tag/v1.0)
+
+## Linux 安装茶狐
 
 ![茶狐候选框模拟图](docs/tea.png)
 
-## 选择安装方式
+请先安装 Fcitx 5 和经典用户界面。下载上面的 **fcitx5.zip**，完整解压，在包含 install.sh 和 kitsune-tea 的目录打开终端，运行
 
-| 想做什么 | 构建产物 | 操作 |
-| --- | --- | --- |
-| 只换电脑候选框 | fcitx5.zip | 把所选主题目录放入 Fcitx 5 主题目录 |
-| 只换手机键盘 | trime.zip | 合并主题、字体和背景到同文用户目录 |
-| 为万象增加双向切换 | schemas.zip | 配合万象自然码辅助版 v18.4.3 使用 |
-| 一次安装万象和手机主题 | rime-wardrobe-debug.apk | 使用社区测试版，首次安装需联网 |
+```bash
+bash install.sh
+```
 
-### Linux · Fcitx 5
+无需 sudo。脚本会备份内容不同的同名主题。也可以手动把整个 kitsune-tea 文件夹复制到 `~/.local/share/fcitx5/themes/`，确认文件路径为 `~/.local/share/fcitx5/themes/kitsune-tea/theme.conf`。
 
-茶狐、紫藤夜、小狗分别对应 kitsune-tea、floral-lace、floral-lace-light。解压后将需要的目录放入
-`~/.local/share/fcitx5/themes/`，保留目录里的 theme.conf 和 PNG 文件。在 Fcitx 5 配置的「附加组件 → 经典用户界面」选择主题。使用独立候选框扩展的桌面可能接管渲染。本项目不替换 GNOME 扩展。
+1. 打开 Fcitx 5 配置工具（fcitx5-configtool），进入「附加组件 → 经典用户界面 → 配置」。
+2. 选择「茶狐 Kitsune」并应用。若启用了深色主题自动切换，请同时设置深色主题。
+3. 在编辑器输入 huli，检查候选框右上角的小狐狸。如果列表尚未刷新，从托盘重启 Fcitx 5。
 
-| 紫藤夜背景 | 小狗背景 |
-| --- | --- |
-| ![紫藤夜](themes/fcitx5/floral-lace/background.png) | ![小狗](themes/fcitx5/floral-lace-light/background.png) |
+本包是静态主题。若 GNOME 的 Kimpanel 或应用内候选窗接管显示，请查看[安装、排查和回退说明](docs/FCITX5.md)。
 
-### Android · 同文
+## Android 安装
+
+**请先备份同文用户目录。** 1.0 使用独立发布签名，尚未完成真机验收。若装过同包名的社区调试版（1.9.1），需先卸载调试安装助手，保留同文输入法。
 
 ![十一款手机主题模拟图](docs/gallery.png)
 

@@ -28,7 +28,8 @@ case "$mode" in
     fi
     opts=(--ks "$key" --ks-pass pass:android) ;;
   release)
-    opts=(--ks "${WARDROBE_KEYSTORE:?请指定仓库外的正式签名文件}" --ks-key-alias "${WARDROBE_ALIAS:?请指定签名别名}") ;;
+    opts=(--ks "${WARDROBE_KEYSTORE:?请指定仓库外的正式签名文件}" --ks-key-alias "${WARDROBE_ALIAS:?请指定签名别名}")
+    if [[ -n "${WARDROBE_PASS_FILE:-}" ]]; then opts+=(--ks-pass "file:$WARDROBE_PASS_FILE"); fi ;;
   *) echo '用法：./build.sh [themes|debug|release]' >&2; exit 2 ;;
 esac
 out="dist/rime-wardrobe-$mode.apk"
