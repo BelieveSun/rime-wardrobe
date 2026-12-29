@@ -30,3 +30,5 @@ GNOME 的 Kimpanel、桌面面板扩展或应用内候选窗可能接管显示�
 ## 回退
 
 先选回之前的主题，再移走上述 kitsune-tea 文件夹。如需恢复同名旧版，将备份中的 kitsune-tea 复制回 themes 目录。主题安装不改 Rime 方案和用户词库。
+
+动态版仅适用于 GNOME Shell 50 + Fcitx 5 + Kimpanel，详见[兼容性及独立安装包说明](https://github.com/BelieveSun/rime-wardrobe/blob/main/docs/KITSUNE.md)。

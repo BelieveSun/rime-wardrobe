@@ -23,3 +23,5 @@ https://github.com/google/fonts/tree/main/ofl/comfortaa
 
 ## 美术
 茶狐和移动端插图使用本项目绘图脚本。云雾蓝、奶糖小队参考用户提供的配色与风格，未附带参考截图或提取原平台素材。项目的自有代码、插画和说明由 AI 根据维护者的需求生成和调整。第三方商标属于各自权利人。
+
+茶狐动态扩展及其绘图源码按 GPL-3.0-or-later 发布。GNOME Shell 和 Kimpanel 由用户另行安装，未打包分发。

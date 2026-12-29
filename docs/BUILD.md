@@ -31,3 +31,7 @@ WANXIANG_ZIP=/path/to/rime-wanxiang-zrm-fuzhu.zip tests/check.sh dist/rime-wardr
 
 公开版从 1.0 开始编号，Android 内部 versionCode 延续此前测试计数。发布证书 SHA-256 为 e4f1933a63ac4434beb4ec75870ad52fba96d2f5db4e3ac90e3861546d01af95。
 发布前将签名后的文件以 releases/rime-wardrobe-版本号.apk 的形式明确加入 Git，源码归档通过 export-ignore 排除它。推送 v 开头的标签会运行发布工作流。若需重试，可手动指定标签，或更新 main 分支的 releases/request.txt（首行为标签）。工作流切回该标签，核对签名、版本、资源和主题包后上传，不读取发布私钥。
+
+## 茶狐动态版
+
+在仓库根目录执行 bash tests/kitsune.sh 可检查 JS 语法、生成 dist/fcitx5-kitsune-animated.zip 并模拟安装及卸载。需要 Bash、Node.js、Python 3、unzip。可选用 Python 3 的 gi、Rsvg 与 Cairo 运行 tools/kitsune/render.py 重新绘制，使用 GJS 和 FFmpeg 运行 bash tools/kitsune/preview.sh 更新预览。

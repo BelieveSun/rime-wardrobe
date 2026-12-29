@@ -10,14 +10,25 @@
 
 | 平台 | 下载 | 适用场景 |
 | --- | --- | --- |
-| Linux | [茶狐安装包 fcitx5.zip](https://github.com/BelieveSun/rime-wardrobe/releases/download/v1.0/fcitx5.zip) | Fcitx 5 经典用户界面，内含安装脚本及说明 |
+| Linux | [茶狐动态版](https://github.com/BelieveSun/rime-wardrobe/releases/download/v1.0/fcitx5-kitsune-animated.zip) | 仅 GNOME Shell 50 + Fcitx 5 + Kimpanel，[兼容性与安装](docs/KITSUNE.md) |
+| Linux | [茶狐静态版 fcitx5.zip](https://github.com/BelieveSun/rime-wardrobe/releases/download/v1.0/fcitx5.zip) | Fcitx 5 经典用户界面，内含安装脚本及说明 |
 | Android | [万象衣橱 1.0 APK](https://github.com/BelieveSun/rime-wardrobe/releases/download/v1.0/rime-wardrobe-1.0.apk) | 安装万象及 11 款手机主题，首次需联网 |
 | Android | [手机皮肤包 trime.zip](https://github.com/BelieveSun/rime-wardrobe/releases/download/v1.0/trime.zip) | 已有方案，只换皮肤 |
 | Rime | [方案配置 schemas.zip](https://github.com/BelieveSun/rime-wardrobe/releases/download/v1.0/schemas.zip) | 已安装万象自然码辅助版 v18.4.3，手动合并配置 |
 
 [全部发布文件、源码与校验值](https://github.com/BelieveSun/rime-wardrobe/releases/tag/v1.0)
 
-## Linux 安装茶狐
+## 茶狐动态版
+
+![茶狐动态候选框模拟预览](docs/tea.gif)
+
+候选框弹出后，小狐狸会眨眼、动耳和摇尾。上图由扩展绘制代码生成。原版在 Wayland、GNOME Shell 50.1、Fcitx 5.1.19、Kimpanel 92 下运行。X11 和其他 Kimpanel 版本未验证。关闭系统动画后只显示静态外观。
+
+先启用 [Kimpanel](https://extensions.gnome.org/extension/261/kimpanel/)，解压动态包，在解压目录运行 `bash install.sh`。如提示需要重新登录，请按[安装和卸载说明](docs/KITSUNE.md)操作。此包为 v1.0 后补，包内含源码，另有[独立校验文件](https://github.com/BelieveSun/rime-wardrobe/releases/download/v1.0/fcitx5-kitsune-animated.zip.sha256)。
+
+## 茶狐静态版
+
+适用于使用 Fcitx 5 经典用户界面的桌面，包括 KDE Plasma、Xfce。
 
 ![茶狐候选框模拟图](docs/tea.png)
 

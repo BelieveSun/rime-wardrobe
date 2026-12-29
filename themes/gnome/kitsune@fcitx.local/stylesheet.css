@@ -1,0 +1,17 @@
+.popup-menu-boxpointer.kimpanel-popup-boxpointer.kitsune {
+ -arrow-border-radius: 0px; -arrow-base: 0px; -arrow-rise: 0px; -arrow-border-width: 0px;
+ -arrow-background-color: transparent; -arrow-border-color: transparent;
+ background-color: transparent; box-shadow: none; border: none; padding: 0;
+}
+.kitsune .kimpanel-popup-content {
+ padding: 14px 76px 5px 8px; min-height: 26px; spacing: 0;
+ background-color: transparent; border: none; box-shadow: none;
+}
+.kitsune .kimpanel-label {color: #57382b; padding: 0 6px;}
+.kitsune .kimpanel-candidate-item {
+ color: #50342b; padding: 2px 6px; margin: 0 1px; min-height: 0;
+ border-radius: 8px; background-color: transparent; transition-duration: 0ms;
+}
+.kitsune .kimpanel-candidate-item:hover {background-color: #ffdfb2 !important; color: #50342b;}
+.kitsune .kimpanel-candidate-item:active,
+.kitsune .kimpanel-candidate-item:active:hover {background-color: #14695d !important; color: white;}

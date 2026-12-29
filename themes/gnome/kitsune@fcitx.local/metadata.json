@@ -1,0 +1,8 @@
+{
+  "uuid": "kitsune@fcitx.local",
+  "name": "茶狐 Kitsune · 动态候选框",
+  "description": "为 Kimpanel 候选框添加茶狐动画。需要 Fcitx 5 和 Input Method Panel。",
+  "url": "https://github.com/BelieveSun/rime-wardrobe",
+  "shell-version": ["50"],
+  "version": 1
+}
