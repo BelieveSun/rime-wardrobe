@@ -1,5 +1,6 @@
 """按白名单打包，避免把本机用户目录和签名材料带进发布包。"""
 
+from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 from themes import ROOT, THEMES, generate
 
@@ -57,6 +58,31 @@ def package():
             },
         },
     )
+
+
+    shared = {
+        "INSTALL.md": (ROOT / "docs/MOON-PUP.md").read_bytes(),
+        "moon-pup.png": (ROOT / "docs/moon-pup.png").read_bytes(),
+        "FCITX5.md": (ROOT / "docs/FCITX5.md").read_bytes(),
+    }
+    tools = ROOT / "tools/moon-pup"
+    archive("fcitx5-moon-pup.zip", {
+        **shared,
+        "install.sh": (tools / "classic.sh").read_bytes(),
+        **{f"moon-pup/{name}": (fcitx / "moon-pup" / name).read_bytes()
+           for name in ("theme.conf", "panel.png", "pup.png", "focus.png", "prev.png", "next.png")},
+    })
+    extension = Path("themes/gnome/moon-pup@fcitx.local")
+    layers = "ears eyes head luna mouth nap paws sky sleep smile stars".split()
+    files = ["extension.js", "metadata.json", "stylesheet.css"] + [
+        f"night-{layer}.svg" for layer in layers
+    ]
+    archive("fcitx5-moon-pup-animated.zip", {
+        **shared,
+        "install.sh": (tools / "install.sh").read_bytes(),
+        "uninstall.sh": (tools / "uninstall.sh").read_bytes(),
+        **{str(extension / name): (ROOT / extension / name).read_bytes() for name in files},
+    })
 
 
 if __name__ == "__main__":

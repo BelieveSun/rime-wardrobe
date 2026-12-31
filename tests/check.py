@@ -21,6 +21,19 @@ with ZipFile(out / "fcitx5.zip") as z:
             for k, v in cfg[section].items():
                 if k in ("image", "overlay"):
                     assert z.read(conf.split("/")[0] + "/" + v).startswith(b"\x89PNG")
+with ZipFile(out / "fcitx5-moon-pup.zip") as z:
+    cfg = configparser.ConfigParser(interpolation=None)
+    cfg.read_string(z.read("moon-pup/theme.conf").decode())
+    for section in cfg.sections():
+        for key, name in cfg[section].items():
+            if key in ("image", "overlay"):
+                assert z.read("moon-pup/" + name).startswith(b"\x89PNG")
+with ZipFile(out / "fcitx5-moon-pup-animated.zip") as z:
+    prefix = "themes/gnome/moon-pup@fcitx.local/"
+    css = z.read(prefix + "stylesheet.css").decode()
+    for layer in re.findall(r'url\("([^"]+)"\)', css):
+        assert z.read(prefix + layer).startswith(b"<svg")
+    assert not any("kimpanel@kde.org/" in n for n in z.namelist())
 with ZipFile(out / "trime.zip") as z:
     skins = [n for n in z.namelist() if n.endswith(".trime.yaml")]
     assert len(skins) == 11 and not z.testzip()
@@ -88,4 +101,4 @@ if len(sys.argv) > 1:
         java = java.split("String[][] skins = {", 1)[1].split("};", 1)[0]
         for file in re.findall(r'\{"([^"]+)", "(?:backgrounds/|fonts/)?[^"]+"\}', java):
             assert file in files
-print("茶狐桌面主题、11 套移动主题、4 份方案校验通过")
+print("星野小狗和茶狐桌面主题、11 套移动主题、4 份方案校验通过")

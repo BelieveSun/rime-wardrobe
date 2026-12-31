@@ -1,0 +1,85 @@
+/* Moon Pup */
+
+/* Outer — transparent */
+.popup-menu-boxpointer.kimpanel-popup-boxpointer.moon-pup {
+  -arrow-background-color: transparent;
+  -arrow-border-color: transparent;
+  -arrow-border-width: 0px;
+  background-color: transparent;
+  border: 0px;
+  border-radius: 0px;
+  box-shadow: none;
+  padding: 0px;
+  margin: 0px;
+}
+
+.popup-menu.kimpanel-popup-boxpointer.moon-pup {
+  background-color: transparent;
+  border: 0px;
+  border-radius: 0px;
+  box-shadow: none;
+  padding: 0px;
+  margin: 0px;
+}
+
+.moon-pup .moon-row {
+  background-color: transparent;
+
+  margin: 0 4px 2px;
+  padding: 0 0 4px 0;
+  min-width: 202px;
+}
+.moon-pup .popup-menu-content.kimpanel-popup-content {
+  background-color: transparent;
+  background-image: none;
+  border: 0;
+  box-shadow: none;
+  background-gradient-direction: vertical;
+  background-gradient-start: #414067;
+  background-gradient-end: #22243f;
+  border-radius: 20px 0 0 20px;
+  margin: 29px 0 2px 5px;
+  padding: 8px 12px 9px 12px;
+  min-height: 64px;
+  spacing: 4px;
+}
+.moon-pup .kimpanel-label { color: #e0defe; padding: 1px 0 1px 35px; }
+.moon-pup .popup-menu-item.kimpanel-candidate-item {
+  color: #fffafa;
+  background-color: transparent;
+  border-radius: 12px;
+  padding: 4px 9px;
+  margin: 0 1px;
+  transition-duration: 105ms;
+}
+.moon-pup .popup-menu-item.kimpanel-candidate-item:hover { background-color: #565480; }
+.moon-pup .popup-menu-item.kimpanel-candidate-item:active,
+.moon-pup .popup-menu-item.kimpanel-candidate-item:active:hover,
+.moon-pup .popup-menu-item.kimpanel-candidate-item:selected {
+  background-color: #ffdc94;
+  color: #2e2540;
+  box-shadow: 0 1px 6px rgba(255,208,106,0.28);
+}
+.moon-pup .night-head { background-image: url("night-head.svg"); background-size: 112px 112px; background-repeat: no-repeat; }
+.moon-pup .night-ears { background-image: url("night-ears.svg"); background-size: 112px 112px; background-repeat: no-repeat; }
+.moon-pup .night-eyes { background-image: url("night-eyes.svg"); background-size: 112px 112px; background-repeat: no-repeat; }
+.moon-pup .night-mouth { background-image: url("night-mouth.svg"); background-size: 112px 112px; background-repeat: no-repeat; }
+.moon-pup .night-paws { background-image: url("night-paws.svg"); background-size: 112px 112px; background-repeat: no-repeat; }
+.moon-pup .night-smile { background-image: url("night-smile.svg"); background-size: 112px 112px; background-repeat: no-repeat; }
+.moon-pup .night-nap { background-image: url("night-nap.svg"); background-size: 112px 112px; background-repeat: no-repeat; }
+.moon-pup .night-sleep { background-image: url("night-sleep.svg"); background-size: 112px 112px; background-repeat: no-repeat; }
+.moon-pup .night-stars { background-image: url("night-stars.svg"); background-size: 112px 112px; background-repeat: no-repeat; }
+.moon-pup .moon-dog { width: 112px; height: 112px; }
+.moon-pup .kimpanel-popup-content > StBoxLayout:first-child { min-height: 22px; }
+
+.moon-pup .moon-dog {
+  background-image: url("night-sky.svg");
+  background-size: 112px 112px;
+  background-repeat: no-repeat;
+}
+.moon-pup .kimpanel-popup-content > StBoxLayout:first-child {
+  background-image: url("night-luna.svg");
+  background-position: 4px 0px;
+  background-size: 22px 22px;
+  background-repeat: no-repeat;
+}

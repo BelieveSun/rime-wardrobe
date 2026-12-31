@@ -2,6 +2,7 @@
 set -eu
 cd "$(dirname "$0")/.."
 python3 tests/check.py "$@"
+bash tests/moon-pup.sh
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 javac --release 8 -encoding UTF-8 -d "$tmp" android/src/org/rimewardrobe/installer/BundleCheck.java tests/CheckBundle.java
